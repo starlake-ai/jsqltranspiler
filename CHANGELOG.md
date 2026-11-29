@@ -2,6 +2,34 @@
 
 Changelog of jsqltranspiler
 
+## 1.18
+
+Released 2026-11-29.
+
+### Dependencies
+
+* **jsqlparser 5.4.291** (was 5.4.272 in 1.17).
+
+### Added
+
+* Column resolver: `setAllSetOperationBranches(boolean)`, off by default. When
+  it is on, each column of a set operation takes as children the column at the
+  same position in every branch that gives values; the right side of `EXCEPT`
+  or `MINUS` is left out. When it is off, the columns are those of the first
+  branch, as before (#162).
+
+### Fixed
+
+* The static `getResultSetMetaData(String, JdbcMetaData)` accepts a query that
+  is a set operation; it used to cast the statement to `PlainSelect` (#162).
+* The common table expressions written in front of a set operation are visible
+  to each of its branches, which read the columns these CTEs compute with their
+  lineage (#162).
+* A recursive CTE whose body is a set operation is registered with the columns
+  of its anchor first, so that its recursive branches resolve (#162).
+* `JsonTreeBuilder` and `JsonTreeBuilderMinimized` separate the children of a
+  column with a comma (#162).
+
 ## 1.17
 
 Released 2026-11-18.
