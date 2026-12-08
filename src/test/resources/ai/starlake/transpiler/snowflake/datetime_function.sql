@@ -319,11 +319,11 @@ select date_trunc('MONTH', '2013-05-08'::DATE) AS month;
 SELECT CONVERT_TIMEZONE('America/Los_Angeles', 'America/New_York', '2019-01-01 14:00:00'::timestamp_ntz) AS conv;
 
 -- expected
-SELECT '2019-01-01 14:00:00'::TIMESTAMP AT TIME ZONE 'America/New_York' AT TIME ZONE 'America/Los_Angeles' AS CONV;
+SELECT '2019-01-01 14:00:00'::TIMESTAMP AT TIME ZONE 'America/Los_Angeles' AT TIME ZONE 'America/New_York' AS CONV;
 
 -- result
 "conv"
-"2019-01-01 11:00:00.0"
+"2019-01-01 17:00:00.0"
 
 
 -- provided

@@ -366,9 +366,8 @@ public class SnowflakeExpressionTranspiler extends RedshiftExpressionTranspiler 
                     new TimezoneExpression(castDateTime(parameters.get(1)), parameters.get(0));
                 break;
               case 3:
-                rewrittenExpression = new TimezoneExpression(
-                    new TimezoneExpression(castDateTime(parameters.get(2)), parameters.get(1)),
-                    parameters.get(0));
+                rewrittenExpression = new TimezoneExpression(castDateTime(parameters.get(2)),
+                    parameters.get(0), parameters.get(1));
                 break;
             }
           }
