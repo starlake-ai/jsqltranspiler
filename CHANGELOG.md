@@ -2,6 +2,24 @@
 
 Changelog of jsqltranspiler
 
+## 1.19
+
+Released 2026-12-08.
+
+### Dependencies
+
+* **jsqlparser 5.4.312** (was 5.4.291 in 1.18).
+
+### Fixed
+
+* Snowflake: the three argument `CONVERT_TIMEZONE(source_tz, target_tz, ts)`
+  converted from the target zone to the source zone. It now reads `ts` in
+  `source_tz` and converts it to `target_tz`, as the Redshift transpiler does
+  (#166, #167).
+
+1.18 was tagged but never published to Maven Central: 1.19 is the first
+release there to carry the changes of 1.18 below.
+
 ## 1.18
 
 Released 2026-11-29.
