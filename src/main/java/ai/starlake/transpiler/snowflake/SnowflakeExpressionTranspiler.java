@@ -473,7 +473,7 @@ public class SnowflakeExpressionTranspiler extends RedshiftExpressionTranspiler 
           }
           break;
         case REGEXP_LIKE:
-          function.setName("Regexp_Matches");
+          function.setName("Regexp_Full_Match");
           break;
         case REGEXP_REPLACE:
           // REGEXP_REPLACE( <subject> , <pattern> [ , <replacement> , <position> , <occurrence> ,

@@ -106,9 +106,9 @@ UNION ALL
 SELECT city FROM cities WHERE REGEXP_LIKE(city, 'san.*', 'i');
 
 -- expected
-SELECT city FROM cities WHERE REGEXP_MATCHES(city, 'san.*')
+SELECT city FROM cities WHERE REGEXP_FULL_MATCH(city, 'san.*')
 UNION ALL
-SELECT city FROM cities WHERE REGEXP_MATCHES(city, 'san.*', 'i');
+SELECT city FROM cities WHERE REGEXP_FULL_MATCH(city, 'san.*', 'i');
 
 -- result
 "city"
@@ -117,6 +117,17 @@ SELECT city FROM cities WHERE REGEXP_MATCHES(city, 'san.*', 'i');
 
 -- epilog
 drop table cities;
+
+
+-- provided
+SELECT REGEXP_LIKE('San Jose', 'Jose') AS suffix, REGEXP_LIKE('San Jose', '.*Jose') AS anchored;
+
+-- expected
+SELECT REGEXP_FULL_MATCH('San Jose', 'Jose') AS suffix, REGEXP_FULL_MATCH('San Jose', '.*Jose') AS anchored;
+
+-- result
+"suffix","anchored"
+"false","true"
 
 
 -- provided
